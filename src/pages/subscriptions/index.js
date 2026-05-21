@@ -103,9 +103,13 @@ const SubscriptionsPage = () => {
 
   const editingServiceId =
     modalState.type === "edit"
-      ? modalState.data?.serviceId || modalState.data?.service?.id
+      ? modalState.data?.serviceId || modalState.data?.service?.id || modalState.data?.associatedService?.id
       : null;
-  const { data: disabledData } = useDisabledDates(editingServiceId);
+  const editingServiceLocationId =
+    modalState.type === "edit"
+      ? modalState.data?.serviceLocationId
+      : null;
+  const { data: disabledData } = useDisabledDates(editingServiceId, editingServiceLocationId);
 
   const disabledDate = useCallback((current) => {
     if (!current) return false;
@@ -206,24 +210,8 @@ const SubscriptionsPage = () => {
         options: statusOptions,
         rules: [{ required: true, message: t("table.status") }],
       },
-      ...(isSuperAdmin
-        ? [
-            {
-              name: "serviceLocationId",
-              label: t("common.location") || "Location",
-              type: "custom",
-              component: (props) => <ServiceLocationSelector {...props} />,
-              rules: [
-                {
-                  required: true,
-                  message: t("common.locationRequired") || "Required",
-                },
-              ],
-            },
-          ]
-        : []),
     ],
-    [t, statusOptions, disabledDate, isSuperAdmin],
+    [t, statusOptions, disabledDate],
   );
 
   const handleSearch = useCallback((value) => {

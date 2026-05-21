@@ -35,6 +35,12 @@ export const getCalendarBookings = (params = {}) => {
   return api.get(`${BOOKINGS_ENDPOINT}/calender-admin`, { params });
 };
 
-export const getDisabledDates = (serviceId) => {
+export const getDisabledDates = (serviceId, serviceLocationId = null) => {
+  if (serviceLocationId) {
+    return api.get(`/v2/bookings/calendar/disabled-dates`, {
+      params: { serviceId, serviceLocationId }
+    });
+  }
   return api.get(`${BOOKINGS_ENDPOINT}/calendar/disabled-dates/${serviceId}`);
 };
+

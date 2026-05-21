@@ -25,6 +25,10 @@
     "items": "elementer",
     "unknown": "Ukjent",
     "selectAll": "Velg alle",
+    "selectLocation": "Velg sted",
+    "location": "Lokasjon",
+    "allLocations": "Alle lokasjoner",
+    "locationRequired": "Vennligst velg en lokasjon",
     "list": "Liste",
     "dates": "Datoer"
   },

@@ -15,6 +15,8 @@ import {
 } from "@/api/bookingsApi";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToast from "./useToast";
+import { useSelector } from "react-redux";
+import { selectIsSuperAdmin } from "@/redux/reducers/permissionSlice";
 
 const BOOKINGS_QUERY_KEY = "bookings";
 const CALENDAR_BOOKINGS_QUERY_KEY = "calendarBookings";
@@ -178,14 +180,19 @@ export const useCalendarBookings = (params = {}, options = {}) => {
   });
 };
 
-export const useDisabledDates = (serviceId, options = {}) => {
+export const useDisabledDates = (serviceId, serviceLocationId = null, options = {}) => {
+  const isSuperAdmin = useSelector(selectIsSuperAdmin);
+
   return useQuery({
-    queryKey: ["disabledDates", serviceId],
+    queryKey: ["disabledDates", serviceId, serviceLocationId, isSuperAdmin],
     queryFn: async () => {
-      const response = await getDisabledDates(serviceId);
+      const response = await getDisabledDates(
+        serviceId,
+        isSuperAdmin ? serviceLocationId : null
+      );
       return response?.data || { disabledDates: [], sundayOff: false, saturdayOff: false };
     },
-    enabled: Boolean(serviceId),
+    enabled: (isSuperAdmin ? Boolean(serviceId && serviceLocationId) : Boolean(serviceId)) && (options.enabled !== false),
     staleTime: 30 * 60 * 1000, // 30 mins
     ...options,
   });

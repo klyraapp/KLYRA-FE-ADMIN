@@ -285,7 +285,11 @@ const BookingsPage = () => {
     modalState.type === "edit"
       ? modalState.data?.serviceId || modalState.data?.service?.id
       : null;
-  const { data: disabledData } = useDisabledDates(editingServiceId);
+  const editingServiceLocationId =
+    modalState.type === "edit"
+      ? modalState.data?.serviceLocationId
+      : null;
+  const { data: disabledData } = useDisabledDates(editingServiceId, editingServiceLocationId);
 
   const disabledDate = useCallback(
     (current) => {
@@ -323,24 +327,8 @@ const BookingsPage = () => {
         label: t("pages.bookings.fields.adminNotes") || "Admin Notes",
         type: "textarea",
       },
-      ...(isSuperAdmin
-        ? [
-            {
-              name: "serviceLocationId",
-              label: t("common.location") || "Location",
-              type: "custom",
-              component: (props) => <ServiceLocationSelector {...props} />,
-              rules: [
-                {
-                  required: true,
-                  message: t("common.locationRequired") || "Required",
-                },
-              ],
-            },
-          ]
-        : []),
     ],
-    [statusOptions, t, disabledDate, isSuperAdmin]
+    [statusOptions, t, disabledDate]
   );
 
   const closeModal = useCallback(() => {

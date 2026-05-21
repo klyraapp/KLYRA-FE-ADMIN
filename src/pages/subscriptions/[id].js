@@ -249,7 +249,11 @@ const SubscriptionDetailPage = () => {
     modalState.type === "edit"
       ? modalState.data?.serviceId || modalState.data?.service?.id
       : null;
-  const { data: disabledData } = useDisabledDates(editingServiceId);
+  const editingServiceLocationId =
+    modalState.type === "edit"
+      ? modalState.data?.serviceLocationId
+      : null;
+  const { data: disabledData } = useDisabledDates(editingServiceId, editingServiceLocationId);
 
   const disabledDate = useCallback((current) => {
     if (!current) return false;
